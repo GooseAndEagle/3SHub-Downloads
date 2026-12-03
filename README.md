@@ -1,37 +1,34 @@
 # 3SHub downloads
 
-**3SHub**, formerly 3SNetplay, is a Windows x64 desktop client for 3rd Strike with native FBNeo emulation and GGPO rollback.
+**3SHub**, formerly 3SNetplay, is a 3rd Strike client for Windows and Linux with FinalBurn Neo emulation and rollback netplay.
 
-[Download the Windows launcher](https://github.com/GooseAndEagle/3SHub-Downloads/releases/download/alpha/3SHub-Launcher.zip) | [Website and roadmap](https://3shub-website-production.up.railway.app/) | [Release notes](https://github.com/GooseAndEagle/3SHub-Downloads/releases/tag/alpha)
+[Windows launcher](https://github.com/GooseAndEagle/3SHub-Downloads/releases/download/alpha/3SHub-Launcher.zip) | [Linux AppImage](https://github.com/GooseAndEagle/3SHub-Downloads/releases/download/alpha/3SHub-x86_64.AppImage) | [Website and roadmap](https://www.play3shub.com/#roadmap) | [Current patch notes (JSON)](https://github.com/GooseAndEagle/3SHub-Downloads/releases/download/alpha/patch-notes.json)
 
 ## Get started
 
-1. Extract the launcher ZIP and open **3SHub.exe**.
-2. Select your compatible local ROMs and configure your controller.
-3. Use your alpha invitation to register, then challenge a player or create/join a private room.
+1. On Windows, extract the launcher ZIP and open **3SHub.exe**. On Linux x86_64, make **3SHub-x86_64.AppImage** executable and open it.
+2. Select your compatible local ROMs and configure your controller or keyboard.
+3. Use your alpha invitation to register, then challenge a player or join a room.
 
-Windows 10/11 x64 and Microsoft Edge WebView2 are required. No ROMs are provided, downloaded or uploaded. Keep the launcher folder for future signed updates. Fully close the game and app before reopening the launcher to update; local settings are preserved.
+The Windows client requires Windows 10/11 x64 and Microsoft Edge WebView2. Keep the launcher folder for signed updates. To update, fully close the game and app, then reopen **3SHub.exe** from that folder. Local settings are preserved. No ROMs are provided, downloaded or uploaded.
 
 ## Available in the alpha
 
 - Public lobby chat, direct challenges, GIFs and local Favorites.
-- Private Normal rooms with member challenges and simultaneous matches.
-- Private KOTH rooms with custom invite codes, FT1/2/3/5, queues and winner character lock with free Super Art selection.
-- Room chat, member-only spectators and host controls.
-- Live spectating, viewer counts and customizable overlays.
-- Effie Training, Trials with saved local clears and Offline Arcade.
+- Ranked matchmaking and Elo leaderboards by player and character.
+- Normal rooms with member challenges and simultaneous matches.
+- KOTH queues, winner character lock and free Super Art selection.
+- Public and private Team battles and Round Robin rooms.
+- Room chat, live spectating, viewer counts, customizable overlays and host controls.
+- Saved replays in the app and on the web.
+- Solo and two player Effie Training, Trials with saved local clears and Offline Arcade.
+- Community tournaments and streams.
 - Shared settings, CRT filters, runahead and music mute.
 - Update alerts, password changes and automatic alpha diagnostics with an opt-out.
 
-**Current build: 011957f1.** Outdated clients cannot start new online sessions or enter the KOTH queue. Waiting players are checked before pairing; matches already underway may finish. The release also fixes closed-window reuse and defers update probes during gameplay.
-
-Intermediate/Expert parry trials remain experimental. Saved replays, Community Palmods, ranked and tournament tools are planned.
-
 ## Alpha limits
 
-Shared stutter/audio reports, controller coverage and longer multi-machine sessions remain under investigation. Current KOTH transitions are acceptable for the alpha; further speed improvements will come later. Private rooms clear on service restart and expire after 15 minutes empty.
-
-Direct P2P exposes your network address to your opponent. Router compatibility remains under testing; experimental relay fallback does not guarantee connectivity. Windows publisher signing (Authenticode) is not present. Signed update manifests and archive hashes provide a separate integrity check; obtain the initial launcher here.
+Direct connections expose your network address to your opponent. The client can use a relay if a direct connection fails. The Windows launcher has no Authenticode publisher signature. Signed update manifests and archive hashes verify the update. Download the initial launcher from this repository.
 
 ## Compatibility and licensing
 
@@ -40,4 +37,3 @@ This repository was renamed from **3SNetplay-Downloads**. Existing links and ins
 Only public download materials belong here. Application source remains private; required native component source disclosures and notices accompany runtime downloads. No ROMs, credentials or private service source are included.
 
 Noncommercial evaluation only. Do not sell this FBNeo-based alpha or solicit donations for it. Follow the bundled licenses. This independent project is not affiliated with Capcom, Fightcade, FBNeo or GGPO.
-
