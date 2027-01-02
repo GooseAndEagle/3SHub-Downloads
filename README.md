@@ -1,39 +1,42 @@
 # 3SHub downloads
 
-**3SHub**, formerly 3SNetplay, is a 3rd Strike client for Windows and Linux with FinalBurn Neo emulation and rollback netplay.
-
-[Windows launcher](https://github.com/GooseAndEagle/3SHub-Downloads/releases/download/alpha/3SHub-Launcher.zip) | [Linux AppImage](https://github.com/GooseAndEagle/3SHub-Downloads/releases/download/alpha/3SHub-x86_64.AppImage) | [Website and roadmap](https://www.play3shub.com/#roadmap) | [Current patch notes (JSON)](https://github.com/GooseAndEagle/3SHub-Downloads/releases/download/alpha/patch-notes.json)
+3SHub runs **Street Fighter III: 3rd Strike** on **3SCore**, our arcade emulator based on work by MAMEdev and contributors. **GekkoNET** provides rollback netplay.
 
 ## Get started
 
-1. On Windows, extract the launcher ZIP and open **3SHub.exe**. On Linux x86_64, make **3SHub-x86_64.AppImage** executable and open it.
-2. Select your compatible local ROMs and configure your controller or keyboard.
-3. Use your alpha invitation to register, then challenge a player or join a room.
+| Platform | Download or play | First launch |
+| --- | --- | --- |
+| Windows 10 or 11 (x64) | [Windows launcher](https://github.com/GooseAndEagle/3SHub-Downloads/releases/download/alpha/3SHub-Launcher.zip) | Extract the **entire ZIP** to a writable folder. Open `3SHub.exe` there to download and verify the app. Microsoft Edge WebView2 is required. |
+| Linux (x86-64) | [Linux AppImage](https://github.com/GooseAndEagle/3SHub-Downloads/releases/download/alpha/3SHub-x86_64.AppImage) | Mark the AppImage as executable in its file properties, then open it. |
+| Browser | [Open the web app](https://www.play3shub.com/webapp) | Allow pop-ups for 3SHub so the game can open in its own window. |
 
-The Windows client requires Windows 10/11 x64 and Microsoft Edge WebView2. Keep the launcher folder for signed updates. To update, fully close the game and app, then reopen **3SHub.exe** from that folder. Local settings are preserved. No ROMs are provided, downloaded or uploaded.
+1. **Choose your game files.** You’ll need your own copy of the Japan 990512 NO CD set (`sfiii3nr1`). Keep the game ZIPs intact. For a split set, keep `sfiii3nr1.zip` and `sfiii3.zip` together. Select **Choose ROM folder** and pick the folder containing your game files. 3SHub checks the contents. No ROMs are included.
+2. **Map your controls.** Open **Settings > Input > Controls > Map Player 1 Controls**. Bind Coin and Start along with your movement and attack buttons.
+3. **Play online.** Sign in or choose **Create account** and enter your alpha invitation when prompted. Challenge someone in the lobby, join a room or queue for ranked matchmaking.
 
-## Available in the alpha
+## What you can do
 
-- Public lobby chat, direct challenges, GIFs and local Favorites.
-- Ranked matchmaking and Elo leaderboards by player and character.
-- Normal rooms with member challenges and simultaneous matches.
-- KOTH queues, winner character lock and free Super Art selection.
-- Public and private Team battles and Round Robin rooms.
-- Room chat, live spectating, viewer counts, customizable overlays and host controls.
-- Saved replays in the app and on the web.
-- Solo and two player Effie Training, Trials with saved local clears and Offline Arcade.
-- Community tournaments and streams.
-- Shared settings, CRT filters, runahead and music mute.
-- Update alerts, password changes and automatic alpha diagnostics with an opt-out.
+- **Play sets.** Challenge friends or track your Elo by character in ranked matchmaking. Host public or private rooms for casual sets, King of the Hill, Team battles and Round Robin.
+- **Practice.** Train solo or with a friend in Effie Training. Try Trials, Virtual opponent or Offline Arcade. On desktop, you can also load your own Lua scripts.
+- **Watch and review.** Spectate live matches, check both players’ inputs with Analysis, save clips and playlists, take over a replay or turn a clip into a Custom Trial.
+- **Customize your game.** Set up PalMods, adjust the in-game overlay and CRT filters, and set replay volume separately from game volume.
+- **Find the community.** Browse upcoming tournaments and live streams, chat in the lobby and share your replays.
 
-## Alpha limits
+## Updates and troubleshooting
 
-Direct connections expose your network address to your opponent. The client can use a relay if a direct connection fails. The Windows launcher has no Authenticode publisher signature. Signed update manifests and archive hashes verify the update. Download the initial launcher from this repository.
+- **Windows.** Keep the extracted launcher folder. Close the game and app, then reopen `3SHub.exe` from that folder. The launcher verifies the signed update manifest and checks the downloaded package. The launcher itself has no Windows Authenticode signature.
+- **Linux.** The app updates the AppImage in place. If it won’t launch, check the file’s execute permission. On Ubuntu 24.04, install `libfuse2t64` if you see a FUSE error.
+- **Online play.** If you can’t connect, open **Settings > Network & latency > Test connection**. Direct connections can expose your IP address to the other player. 3SHub can use a relay if a direct connection fails.
+- **Privacy.** The alpha requires diagnostic reporting. Check your reporting status in **Settings > Reports**. See [what reports can include](https://www.play3shub.com/privacy).
 
-## Compatibility and licensing
+Updates preserve your settings. Open **Home** in 3SHub for release highlights and patch history.
 
-This repository was renamed from **3SNetplay-Downloads**. Existing links and installed updater URLs use GitHub redirects. Some archive/executable names intentionally retain 3SNetplay; they are the same 3SHub product. The old repository name must remain unused.
+[Website and roadmap](https://www.play3shub.com/#roadmap) · [Latest patch notes (JSON)](https://github.com/GooseAndEagle/3SHub-Downloads/releases/download/alpha/patch-notes.json)
 
-Only public download materials belong here. Application source remains private; required native component source disclosures and notices accompany runtime downloads. No ROMs, credentials or private service source are included.
+## Compatibility and notices
 
-Noncommercial evaluation only. Do not sell this FBNeo-based alpha or solicit donations for it. Follow the bundled licenses. This independent project is not affiliated with Capcom, Fightcade, FBNeo or GGPO.
+3SHub was formerly **3SNetplay**. Some filenames and updater URLs still use the old name. Keep the original launcher folder so existing installations can follow the update redirects.
+
+The desktop packages include the native game host source and [third-party notices](NOTICES.txt). The desktop interface, launcher and backend source remain private. [Linux library sources](https://github.com/GooseAndEagle/3SHub-Downloads/releases/tag/library-sources) and [browser notices](https://www.play3shub.com/notices.txt) are available separately. For older builds, follow the licenses and notices included with that build.
+
+3SHub is an independent project. No affiliation with or endorsement by Capcom, Fightcade, MAME or GekkoNET is implied.

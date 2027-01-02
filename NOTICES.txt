@@ -1,26 +1,166 @@
 3SHub alpha distribution (formerly 3SNetplay)
 
+These notices cover the Windows package and the Linux AppImage. A section names
+its package where it applies to one of them. The paths are in this folder.
+
 The desktop UI, Rust launcher and account/backend application source are private.
-Their absence is intentional. Third-party notices and required native emulator
-component source are supplied separately in this package. No rights in third-party
-code or trademarks are changed by the application's distribution.
+Third-party notices and the source of the native game host are supplied in this
+package. No rights in third-party code or trademarks are changed by the
+application's distribution.
 
-This alpha is provided for noncommercial evaluation. Do not sell it, bundle it in
-a commercial product, or solicit donations to support this FBNeo-based project.
 No ROMs or Capcom game assets are distributed. Users supply their own game files.
-
-FBNeo and inherited components: third_party/notices/FBNeo-license.txt and
-MAME-license.txt. SH-2 core: Juergen Buchmueller and port contributors; full notice
-in third_party/notices/FBNeo-SH2-notice.txt. The package includes the selected pinned
-FBNeo sources, native integration sources, GGPO sources with disclosed local changes,
-SDL library/build sources, MPL-covered Rust library sources, and compiler-runtime
-notices. GGPO is MIT; SDL is zlib; other components retain their individual terms.
-
-Sources/notices: native/, scripts/ (native build only), source-fbneo/, source-ggpo/,
-source-sdl/, third_party/. The exact upstream revisions are in upstream.lock.json
-and native/*source-files.json. SDL is 2.32.10. Native source changes and local GGPO
-compatibility patches are visible in the provided source/build scripts.
-
-No affiliation with or endorsement by Capcom, Fightcade, FBNeo, or GGPO is implied.
 This alpha comes without a promise of fitness, availability, or error-free gameplay.
 Third-party permissions, warranties and disclaimers are stated in their own licenses.
+No affiliation with or endorsement by Capcom, Fightcade, MAME, or GekkoNet is implied.
+
+Sources: native/, arcade-core/, cmake/, scripts/ (native build only),
+source-gekkonet/, source-sdl/, source-soundtouch/, source-freetype/ and
+third_party/. The exact upstream revisions are in upstream.lock.json,
+native/*.lock.json and native/*source-files.json. The sources of libraries in the
+Linux AppImage are published beside it (LINUX APPIMAGE, below).
+
+
+NATIVE GAME HOST
+
+The arcade core contains adapted parts of MAME 0.289 (BSD 3-Clause) by David
+Haywood, Andreas Naive, Tomasz Slanina, ElSemi, Philip Bennett, Juergen
+Buchmueller, R. Belmont and Aaron Giles:
+third_party/notices/MAME-0.289-BSD-3-Clause.txt. Source: arcade-core/.
+
+zlib 1.3.2, copyright (c) 1995-2026 Jean-loup Gailly and Mark Adler (zlib licence):
+third_party/zlib/LICENSE. Its MiniZip reads the ROM archives and has Info-ZIP code:
+third_party/zlib/contrib/minizip/LICENSE.Info-Zip.
+
+GekkoNet, copyright (c) 2024-2026 Jamie Meyer, is the rollback library (BSD
+2-Clause): source-gekkonet/LICENSE. The local change to it is
+source-gekkonet/gekkonet-confirmed.patch. It includes zpp_bits, copyright (c)
+2021 Eyal Z (MIT): source-gekkonet/GekkoLib/thirdparty/zpp/LICENSE.
+
+SDL 2.32.10 (zlib licence): third_party/notices/SDL2-LICENSE.txt. Source:
+source-sdl/, unmodified. The desktop build substitutes 3SHub's
+native/platform/sdl/dummy_audio.c for SDL's dummy audio driver.
+
+SoundTouch 2.4.0, copyright Olli Parviainen 2001-2025, is used by the native
+game host for pitch-preserving audio tempo correction. Its LGPL 2.1 license
+is in third_party/notices/SoundTouch-LGPL-2.1.txt. Complete linked library sources
+and native host sources/build scripts are supplied in source-soundtouch/,
+native/ and scripts/ for modification and relinking. Modification for your own
+use and reverse engineering to debug such modifications are permitted. The
+separate private UI/backend is not linked with SoundTouch.
+
+Portions of this software are copyright (C) 2026 The FreeType Project
+(https://freetype.org). All rights reserved. FreeType 2.15.0 draws the native
+game host's overlay text under the FreeType License, in
+third_party/notices/FreeType-FTL.txt; its sources are in source-freetype/.
+
+PUC Lua 5.1.5 and Lua BitOp 1.0.2 (MIT) run the Training and Trials scripts:
+third_party/notices/Lua-5.1.5-COPYRIGHT.txt and LuaBitOp-1.0.2-LICENSE.txt.
+Unmodified sources: third_party/lua-5.1.5 and third_party/luabitop-1.0.2.
+
+Zstandard 1.5.7 (BSD) compresses replay checkpoints: third_party/zstd-1.5.7,
+third_party/notices/Zstandard-1.5.7-LICENSE.txt and Zstandard-xxHash-notice.txt.
+The decoder for older pages is informed by Markku Rossi's MIT xpress decoder:
+third_party/notices/xpress-LICENSE.txt.
+
+xxHash 0.8.3 (BSD 2-Clause) hashes match states: third_party/xxhash-0.8.3 and
+third_party/notices/xxHash-0.8.3-LICENSE.txt.
+
+Controller mappings from SDL_GameControllerDB (zlib licence):
+third_party/controller-db.json and third_party/controller-db-LICENSE.txt.
+
+The sharp-bilinear coordinate transform follows public-domain work by Themaister
+and rsn8887: https://github.com/rsn8887/Sharp-Bilinear-Shaders . The CRT beam shader
+is an original native integration implementation; no GPL CRT shader code is bundled.
+
+Windows: the native programs contain the GCC runtime libraries (GPL version 3 with
+the GCC Runtime Library Exception 3.1) and the mingw-w64 runtime and winpthreads:
+third_party/toolchain-licenses/.
+
+
+TRAINING AND TRIALS
+
+Effie Training by effie3rd (https://github.com/effie3rd/3rd_training_lua) is under
+the GNU General Public License, version 3: third_party/effie/LICENSE. Its source,
+with local changes, is in third_party/effie, earlier versions of it in
+third_party/effie-archive and the source of its menu artwork in
+third_party/effie-art-source. Parts of its scripts and frame data are compiled into
+the native game host. Their source is in native/shared-training/,
+native/src/shared_training_*.cpp and native/include/move_names.generated.h.
+Changes and credits: third_party/effie/3SNETPLAY-NOTICES.md. It includes
+lua-MessagePack (MIT): third_party/effie/MessagePack-NOTICE.txt. The limited
+GD-compatible image module is original portable code in native/lua. Training's own
+scripts are offline only.
+
+Combined Trials by Bryant (Jimbo) is included with the author's permission in
+third_party/trials. Input glyphs are original 3SHub drawings. Scenario recipes
+contain numeric matchup metadata only; states are generated locally from the
+user's own ROMs. No prerecorded trial states or personal clears are distributed.
+
+
+FONTS AND ICONS
+
+Overlay and interface fonts are bundled under the SIL Open Font License 1.1.
+See native/fonts/NOTICE.txt, manifest.json and the family-specific OFL files there.
+The locally installed Helvetica Neue face is not distributed with 3SHub.
+
+Material Symbols by Google and two icons by Pictogrammers (Apache-2.0):
+native/assets/material-symbols.LICENSE.txt and material-symbols.NOTICE.txt.
+
+flag-icons (MIT): third_party/notices/flag-icons-MIT.txt.
+
+
+DESKTOP APP AND COMMAND-LINE LAUNCHER
+
+Both link third-party Rust crates, each under its own licence (mostly MIT and
+Apache-2.0). Every linked crate from crates.io, with its version, licence and
+licence texts, is listed in third_party/notices/Rust-crates-NOTICES.txt, written
+when the binaries are built. The MPL-2.0 crate among them, option-ext, is supplied
+unmodified in third_party/mpl-source. The Rust standard library and the crates the
+compiler links with it into every Rust binary (mostly MIT or Apache-2.0) are
+listed, with their licence texts, in
+third_party/notices/Rust-library-COPYRIGHT.html, the notices of the Rust toolchain
+that built the binaries, copied unmodified.
+
+The interface contains React, React DOM and Scheduler (MIT) and the Tauri API (MIT
+or Apache-2.0): third_party/npm-licenses/. It opens archives with libarchive-wasm
+1.2.0 (MIT), which contains libarchive 3.7.7 (BSD), zlib 1.3.1 (zlib licence), bzip2
+1.0.8 (BSD-style) and liblzma 5.6.4 (0BSD): third_party/notices/libarchive-wasm.txt.
+
+Windows: the desktop app statically links Microsoft's WebView2 loader from the
+WebView2 SDK 1.0.3800.47, copyright Microsoft Corporation, under the BSD-style
+licence in third_party/notices/WebView2-SDK-1.0.3800.47-LICENSE.txt.
+
+
+LINUX APPIMAGE
+
+The AppImage contains libraries and data from Ubuntu 24.04 packages, among them
+WebKitGTK, GTK 3, GLib, GStreamer, Pango, Cairo, GnuTLS, OpenSSL, libsecret and
+libseccomp. third_party/notices/ubuntu/SOURCES.txt lists every package with its
+version, its files in the AppImage, the changes made to them and the address of
+its complete source. The licences of each package are in <package>.txt beside that
+list. Many of the libraries are under the GNU Lesser General Public License, whose
+versions 2, 2.1 and 3 are in third_party/notices/ubuntu/common-licenses/.
+Modification of the libraries for your own use and reverse engineering to debug
+such modifications are permitted. To use a changed library, extract the AppImage
+with --appimage-extract, replace the file in usr/lib and start AppRun.
+
+libseccomp and mpg123 are under version 2.1 of the LGPL alone, and some files of
+libssh and WebKitGTK are under version 2 or 2.1 alone. The sources of all four are
+where the AppImage is published, at
+https://github.com/GooseAndEagle/3SHub-Downloads/releases/tag/library-sources
+SOURCES.txt has the address of each file.
+
+The AppImage starts with the AppImage type 2 runtime 20251108 (MIT):
+third_party/notices/AppImage-runtime-LICENSE.txt. It is linked with libfuse 3.15.0
+(LGPL 2.1), squashfuse 0.5.2 (BSD 2-Clause), musl 1.2.5 (MIT), mimalloc 2.1.7
+(MIT), Zstandard (BSD) and zlib 1.3.1 (zlib licence). The sources of the runtime, with
+its build scripts and its change to libfuse, and those of libfuse and squashfuse
+are at the same address, for modification and relinking: type2-runtime-20251108.tar.gz,
+fuse-3.15.0.tar.xz and squashfuse-0.5.2.tar.gz. Licences:
+AppImage-runtime-squashfuse-LICENSE.txt, AppImage-runtime-musl-COPYRIGHT.txt,
+AppImage-runtime-mimalloc-LICENSE.txt, AppImage-runtime-zlib-LICENSE.txt and
+Zstandard-1.5.7-LICENSE.txt in third_party/notices/, and
+ubuntu/common-licenses/LGPL-2.1.
+
+AppRun and the start script of linuxdeploy-plugin-gtk (MIT):
+third_party/notices/AppRun-LICENSE.txt and linuxdeploy-plugin-gtk-LICENSE.txt.
